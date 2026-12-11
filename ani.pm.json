@@ -1,0 +1,27 @@
+{
+  "sourceName": "Ani.pm",
+  "iconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Solid_color.svg/128px-Solid_color.svg.png",
+  "author": {
+    "name": "purpleed",
+    "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Solid_color.svg/128px-Solid_color.svg.png"
+  },
+  "version": "1.0.0",
+  "language": "English",
+  "baseUrl": "https://ani.pm",
+  "searchBaseUrl": "https://ani.pm/?s=",
+  "scriptUrl": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/module.js",
+  "type": "anime",
+  "streamType": "HLS",
+  "asyncJS": true,
+  "quality": "1080p",
+  "downloadSupport": true,
+  "softsub": true,
+  "supportsSora": true,
+  "supportsLuna": true,
+  "supportsDartotsu": true,
+  "supportsAnymex": true,
+  "supportsTsumi": true,
+  "supportsHiyoku": true,
+  "supportsShirox": true,
+  "supportsMojuru": true
+}
