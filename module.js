@@ -1,8 +1,8 @@
 /**
  * Ani.pm Module for Shirox/Sora
  * 
- * Fixes the "function not found" error by ensuring global scope registration.
- * Uses fetchv2 for native network bridging as required by the Sora runtime.
+ * Ensures global scope registration for all required functions.
+ * Uses fetchv2 for native network bridging.
  */
 
 // Helper: Native Fetch Bridge Wrapper
