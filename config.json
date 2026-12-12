@@ -1,0 +1,23 @@
+{
+    "sourceName": "Ani.pm Shirox",
+    "iconUrl": "https://ani.pm/icon.png",
+    "author": {
+        "name": "Shirox",
+        "icon": "https://ani.pm/author-icon.png",
+        "url": "https://github.com/shirox"
+    },
+    "description": "High quality anime streaming module for Ani.pm",
+    "version": "1.0.1",
+    "language": "English",
+    "streamType": "HLS",
+    "quality": "1080p",
+    "baseUrl": "https://ani.pm/",
+    "searchBaseUrl": "https://ani.pm/?s=%s",
+    "scriptUrl": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/module.js",
+    "type": "anime",
+    "downloadSupport": true,
+    "combo": false,
+    "asyncJS": true,
+    "streamAsyncJS": false,
+    "softsub": true
+}
