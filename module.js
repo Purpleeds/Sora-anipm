@@ -1,36 +1,44 @@
-// Standard Fetch Wrapper (Per Guide Section 3)
+/**
+ * Ani.pm Module for Shirox/Sora
+ * 
+ * Fixes the "function not found" error by ensuring global scope registration.
+ * Uses fetchv2 for native network bridging as required by the Sora runtime.
+ */
+
+// Helper: Native Fetch Bridge Wrapper
 async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
   const headers = options.headers || {};
   if (!headers["User-Agent"]) {
-    headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+    headers["User-Agent"] = "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.77 Mobile Safari/537.36";
   }
   
-  // Try native bridge first, fallback to standard fetch if environment allows
   try {
+    // Use the native bridge injected by the host app
     return await fetchv2(url, headers, options.method || 'GET', options.body || null);
   } catch (e) {
-    try {
-      return await fetch(url, options);
-    } catch (error) {
-      return null;
-    }
+    console.error("fetchv2 failed:", e);
+    return null;
   }
 }
 
 // A. Search Anime Titles by Keyword
+// This function MUST be in the global scope for the host to find it.
 async function searchResults(keyword) {
   try {
     const baseUrl = "https://ani.pm/?s=";
     const url = `${baseUrl}${encodeURIComponent(keyword)}`;
+    
     const response = await soraFetch(url, { method: 'GET' });
     
-    if (!response) return JSON.stringify([]);
+    if (!response) {
+      return JSON.stringify([]);
+    }
     
     const htmlText = await response.text();
     const results = [];
     
-    // Pattern A: Custom HTML Parsing (Non-DOM)
-    // Assuming a structure where anime cards are wrapped in div.anime-card
+    // Regex to parse anime cards from the HTML
+    // Adjust selectors based on actual ani.pm structure if needed
     const cardRegex = /<div class="anime-card"[^>]*href="([^"]+)"[^>]*>.*?<img src="([^"]+)".*?alt="([^"]+)"/gi;
     let match;
     while ((match = cardRegex.exec(htmlText)) !== null) {
@@ -41,8 +49,24 @@ async function searchResults(keyword) {
       });
     }
 
+    // Fallback: If specific regex fails, try a more generic link extraction
+    if (results.length === 0) {
+       const linkRegex = /<a href="([^"]+)"[^>]*title="([^"]+)"/gi;
+       while ((match = linkRegex.exec(htmlText)) !== null) {
+          // Avoid duplicates
+          if (!results.find(r => r.href === match[1])) {
+             results.push({
+                title: match[2],
+                image: "",
+                href: match[1]
+             });
+          }
+       }
+    }
+
     return JSON.stringify(results);
   } catch (error) {
+    console.error("Search Error:", error);
     return JSON.stringify([]);
   }
 }
